@@ -68,6 +68,16 @@ editing each service's config. Recognised `logger` keys:
 | `drop_below_warning` | extra loggers floored at WARNING |
 | `propagate_loggers` | extra loggers whose own handlers are cleared |
 
+### Environment variables
+
+For the log collector in Kubernetes (Vector → VictoriaLogs). Without them nothing
+changes.
+
+| variable | effect |
+| --- | --- |
+| `LOGGER_FORMAT=json` | stdout prints one JSON object per line, without colours: `time`, `level`, `message`, `logger`, `function`, `line`, every context field (`session_id`, `agent_name`…) and `exception` with the traceback. Fields still at their `context_defaults` placeholder are left out. |
+| `LOGGER_TO_FILE=false` | no file sink even if `path` is set (a file inside a container dies with it). Unset keeps it; `true`/`yes`/`1` in any case enable it. |
+
 ## Versioning
 
 Tagged releases (`vMAJOR.MINOR.PATCH`). Consumers pin a tag in their dependency
